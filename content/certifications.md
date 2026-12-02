@@ -1,7 +1,7 @@
 +++
 title = "Certifications"
-date = 2026-11-11
-draft = true
+date = 2026-12-02
+draft = false
 description = "Certifications and badges, with links to verify each one."
 menu = "main"
 +++
