@@ -10,6 +10,15 @@
 		
 		
 		
+			<lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
 			<atom:link href="https://kkt2w.dev/tags/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Career</title>
+				<link>https://kkt2w.dev/tags/career/</link>
+				<pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://kkt2w.dev/tags/career/</guid>
+				<description></description>
+			</item>
 	</channel>
 </rss>

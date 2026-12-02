@@ -1,0 +1,21 @@
+{{- $link := .Get "link" -}}
+{{- $status := .Get "status" -}}
+{{- $locked := in (slice "in-progress" "coming-soon") $status -}}
+<figure class="cert-card{{ if $locked }} cert-locked{{ end }}">
+  <div class="cert-img-wrap">
+    {{- if and $link (not $locked) }}<a href="{{ $link }}" target="_blank" rel="noopener">{{ end -}}
+    <img src="{{ .Get "img" }}" alt="{{ .Get "name" }} badge{{ if $locked }} (not yet earned){{ end }}" loading="lazy">
+    {{- if and $link (not $locked) }}</a>{{ end }}
+    {{- if $locked }}
+    <span class="cert-lock" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>
+    </span>
+    {{- end }}
+  </div>
+  <figcaption>
+    {{- if $locked }}<span class="cert-status">{{ if eq $status "coming-soon" }}Coming soon{{ else }}In progress{{ end }}</span>{{ end }}
+    <strong>{{ .Get "name" }}</strong>
+    {{- with .Get "detail" }}<span class="cert-detail">{{ . }}</span>{{ end }}
+    {{- with .Get "year" }}<span class="cert-year">{{ . }}</span>{{ end }}
+  </figcaption>
+</figure>

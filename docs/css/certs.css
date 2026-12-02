@@ -1,0 +1,82 @@
+/* Certifications page grid. Add "css/certs.css" to custom_css under [params.ananke] in hugo.toml. */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.25rem;
+  margin: 1rem 0 2.5rem;
+}
+.cert-card {
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+  border: 1px solid rgba(160, 120, 220, 0.35);
+  border-radius: 10px;
+  background: rgba(160, 120, 220, 0.06);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.cert-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(160, 120, 220, 0.8);
+}
+.cert-card img {
+  width: 100%;
+  max-width: 120px;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  margin: 0 auto 0.75rem;
+  display: block;
+}
+.cert-card figcaption { font-size: 0.9rem; line-height: 1.35; }
+.cert-card strong { display: block; }
+/* Locked (in progress / coming soon) badges */
+.cert-img-wrap { position: relative; }
+.cert-locked { border-style: dashed; }
+.cert-locked img {
+  filter: grayscale(1) brightness(0.55) blur(0.5px);
+  opacity: 0.7;
+}
+.cert-lock {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -60%);
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #e9dcff;
+  background: rgba(40, 20, 70, 0.85);
+  border: 1px solid rgba(190, 150, 255, 0.8);
+  box-shadow: 0 0 14px rgba(170, 120, 255, 0.55);
+}
+.cert-locked:hover .cert-lock svg { animation: cert-wiggle 0.5s ease; }
+@keyframes cert-wiggle {
+  25% { transform: rotate(-12deg); }
+  75% { transform: rotate(12deg); }
+}
+.cert-status {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #e9dcff;
+  background: rgba(160, 120, 220, 0.25);
+  border: 1px solid rgba(160, 120, 220, 0.6);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cert-locked:hover .cert-lock svg { animation: none; }
+}
+
+.cert-detail, .cert-year {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  opacity: 0.75;
+  margin-top: 0.25rem;
+}

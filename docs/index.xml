@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Wed, 16 Sep 2026 00:01:49 -0500</lastBuildDate>
+			<lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://kkt2w.dev/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>New grad, open to work: what I&#39;m looking for</title>
+				<link>https://kkt2w.dev/posts/open-to-opportunities/</link>
+				<pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://kkt2w.dev/posts/open-to-opportunities/</guid>
+				<description>&lt;p&gt;I&amp;rsquo;ve just finished my master&amp;rsquo;s, and I&amp;rsquo;m looking for my next role in cybersecurity. Here&amp;rsquo;s who I am, what I&amp;rsquo;m looking for, and why.&lt;/p&gt;&#xA;&lt;h2 id=&#34;where-i-am-now&#34;&gt;Where I am now&lt;/h2&gt;&#xA;&lt;p&gt;I work at LSU New Orleans (formerly University of New Orleans) as an IT Coordinator 2; contracted to the Louisiana Office of Technology services. Day to day that means owning an incident from start to finish. Active Directory identity investigations, endpoint incident triage, documentation, and using scripts to automate repetitive tasks. It&amp;rsquo;s taught me how a real environment behaves under pressure, and how much of incident response comes down to clear documentation and good handoffs.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Why Im Building This in Public</title>
 				<link>https://kkt2w.dev/posts/why-im-building-this-in-public/</link>
