@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <title>Advent of Cyber 2026, Week 1 (Days 1–6) | The Violet Terminal 💜💻</title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="description" content="Week 1 of TryHackMe&rsquo;s Advent of Cyber is done, and looking back, most of it was one attack told in four parts. Someone harvests names, roles, and email formats from public pages (Day 5). An LLM turns that into a personalized phish for everyone in town at once (Day 6). The phish is convincing enough to get clicked (Day 3). And once a password leaks, reuse turns one breach into many (Day 2). Almost none of it targets machines. It targets people.">
+    <meta name="generator" content="Hugo 0.167.0">
+    
+    
+    
+      <meta name="robots" content="index, follow">
+    
+    
+
+    <link rel="stylesheet" href="/ananke/css/main.02a37ad6c4e155c542d276915a0e3f83f5c7c5fec443350f6e60753f1679b7a7.css" integrity="sha256-AqN61sThVcVC0naRWg4/g/XHxf7EQzUPbmB1PxZ5t6c=" crossorigin="anonymous"><link rel="stylesheet" href="/css/violet-terminal.css"><link rel="stylesheet" href="/css/violet-home.css"><link rel="stylesheet" href="/css/certs.css">
+    <script>
+  (function () {
+    "use strict";
+
+    
+    
+    function revealButtons() {
+      var buttons = document.querySelectorAll(".code-block .code-copy[hidden]");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].hidden = false;
+      }
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", revealButtons);
+    } else {
+      revealButtons();
+    }
+
+    function flash(button) {
+      var label = button.querySelector(".code-copy-label");
+      var previous = label ? label.textContent : null;
+      button.classList.add("is-copied");
+      if (label) label.textContent = "Copied";
+      window.setTimeout(function () {
+        button.classList.remove("is-copied");
+        if (label && previous !== null) label.textContent = previous;
+      }, 2000);
+    }
+
+    function legacyCopy(text) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "absolute";
+      area.style.left = "-9999px";
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(area);
+      return ok;
+    }
+
+    function copyFrom(button) {
+      var container = button.closest(".code-block");
+      if (!container) return;
+      var pre = container.querySelector("pre");
+      if (!pre) return;
+      var source = pre.querySelector("code") || pre;
+      var text = source.innerText;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { flash(button); },
+          function () { if (legacyCopy(text)) flash(button); }
+        );
+      } else if (legacyCopy(text)) {
+        flash(button);
+      }
+    }
+
+    document.addEventListener("click", function (event) {
+      var button = event.target.closest(".code-copy");
+      if (button) copyFrom(button);
+    });
+  })();
+</script>
+
+    
+      
+
+    
+
+    
+
+    
+      <link rel="canonical" href="https://kkt2w.dev/posts/advent-of-cyber-2026-week-1/">
+    
+
+    
+    
+    <meta property="og:url" content="https://kkt2w.dev/posts/advent-of-cyber-2026-week-1/">
+	<meta property="og:site_name" content="The Violet Terminal 💜💻">
+	<meta property="og:title" content="Advent of Cyber 2026, Week 1 (Days 1–6)">
+	<meta property="og:description" content="Week 1 of TryHackMe’s Advent of Cyber is done, and looking back, most of it was one attack told in four parts. Someone harvests names, roles, and email formats from public pages (Day 5). An LLM turns that into a personalized phish for everyone in town at once (Day 6). The phish is convincing enough to get clicked (Day 3). And once a password leaks, reuse turns one breach into many (Day 2). Almost none of it targets machines. It targets people.">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-12-09T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-09T00:00:00+00:00">
+		<meta property="article:tag" content="Advent-of-Cyber">
+		<meta property="article:tag" content="Tryhackme">
+		<meta property="article:tag" content="Ctf">
+
+	<meta itemprop="name" content="Advent of Cyber 2026, Week 1 (Days 1–6)">
+	<meta itemprop="description" content="Week 1 of TryHackMe’s Advent of Cyber is done, and looking back, most of it was one attack told in four parts. Someone harvests names, roles, and email formats from public pages (Day 5). An LLM turns that into a personalized phish for everyone in town at once (Day 6). The phish is convincing enough to get clicked (Day 3). And once a password leaks, reuse turns one breach into many (Day 2). Almost none of it targets machines. It targets people.">
+	<meta itemprop="datePublished" content="2026-12-09T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-12-09T00:00:00+00:00">
+	<meta itemprop="wordCount" content="1675">
+	<meta itemprop="keywords" content="Advent-of-Cyber,Tryhackme,Ctf">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Advent of Cyber 2026, Week 1 (Days 1–6)">
+	<meta name="twitter:description" content="Week 1 of TryHackMe’s Advent of Cyber is done, and looking back, most of it was one attack told in four parts. Someone harvests names, roles, and email formats from public pages (Day 5). An LLM turns that into a personalized phish for everyone in town at once (Day 6). The phish is convincing enough to get clicked (Day 3). And once a password leaks, reuse turns one breach into many (Day 2). Almost none of it targets machines. It targets people.">
+
+      
+      
+    
+	
+  </head><body class="ma0 avenir bg-near-white production is-page is-page page-advent-of-cyber-2026-week-1">
+   
+  
+
+
+  <header>
+    <div class="bg-black">
+      <nav class="pv3 ph3 ph4-ns" role="navigation">
+  <div class="flex-l center items-center justify-between">
+    <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
+      
+        The Violet Terminal 💜💻
+      
+    </a>
+    <div class="flex-l items-center">
+      
+
+      
+        <ul class="pl0 mr3">
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/certifications/" title="Certifications page">
+              Certifications
+            </a>
+          </li>
+          
+        </ul>
+      
+      <div class="ananke-socials"></div>
+
+    </div>
+  </div>
+</nav>
+
+    </div>
+  </header>
+
+
+<main class="pb7" role="main">
+  
+
+  <article class="page-advent-of-cyber-2026-week-1 flex-l mw7 center ph3 flex-wrap justify-between">
+    <header class="mt4 w-100"><aside class="instapaper_ignoref b helvetica tracked ttu">
+    <a class="link dim" href="https://kkt2w.dev/posts/">Posts</a>
+  </aside><div id="sharing" class="mt3 ananke-socials"></div>
+<h1 class="f1 athelas mt3 mb1">Advent of Cyber 2026, Week 1 (Days 1–6)</h1>
+      
+      
+      
+      <time class="f6 mv4 dib tracked" datetime="2026-12-09T00:00:00Z">December 9, 2026</time>
+      
+
+      
+      
+    </header>
+    <div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray pr4-l w-100-l"><p>Week 1 of TryHackMe&rsquo;s Advent of Cyber is done, and looking back, most of it was one attack told in four parts. Someone harvests names, roles, and email formats from public pages (Day 5). An LLM turns that into a personalized phish for everyone in town at once (Day 6). The phish is convincing enough to get clicked (Day 3). And once a password leaks, reuse turns one breach into many (Day 2). Almost none of it targets machines. It targets people.</p>
+<p>Flags are redacted as <code>THM{....}</code> throughout.</p>
+<h2 id="day-1--local-account-persistence">Day 1 · Local account persistence</h2>
+<p>I investigated the local user accounts and Event Viewer to check who logged in as admin. Two event IDs told the story:</p>
+<ul>
+<li><strong>4624</strong>: a successful logon, which showed who signed in as admin</li>
+<li><strong>4720</strong>: a user account was created</li>
+</ul>
+<p>Together they answer &ldquo;who got in, and what did they do once they were in?&rdquo; I then created a new user account, added it to the admin group, and after disabling the account I got the flag.</p>
+<p>This is the same workflow I use for identity investigations at work, scaled down to one host. If I were taking it further, the next thing I&rsquo;d check is <strong>4732</strong>, a member added to a security-enabled local group like Administrators.</p>
+<h2 id="day-2--password-attacks-both-sides">Day 2 · Password attacks, both sides</h2>
+<p>McSkidy&rsquo;s SOC was flooded with alerts after elf passwords leaked, and this day had us play both attack and defense.</p>
+<p>First, password habits and hygiene. I learned about keyboard walks, and about the human tendency to choose what&rsquo;s comfortable over what&rsquo;s unique.</p>
+<p><strong>Breaking in:</strong> we looked at which kinds of passwords could get past a password checker:</p>
+<ul>
+<li>famous password lists</li>
+<li>every word in the dictionary (rockyou)</li>
+<li>a word plus a number or year (<code>sunshine2019</code>)</li>
+<li>letter-for-symbol swaps (<code>Pa55w0rd</code>)</li>
+<li>trying every combination</li>
+</ul>
+<p><strong>The Stalker&rsquo;s Notebook:</strong> we looked through five social media profiles and guessed what each password could be from the victim&rsquo;s public posts.</p>
+<p><strong>The Spare Key:</strong> an elf&rsquo;s email and password leaked in a breach, and I credential-stuffed them across his email, bank, social media, and grocery store accounts. <strong>Two out of four worked</strong>: email and bank. The rest didn&rsquo;t.</p>
+<p>That 2 out of 4 is the whole argument against password reuse: one breach becomes many. A password manager fixes the reuse, and MFA covers the rest. Even if the attacker (me) has your password, that second layer keeps them out.</p>
+<p>From the defender&rsquo;s side, credential stuffing has a recognizable shape in the logs: a burst of failed logins across many accounts from one source, then a success.</p>
+<p><em>ATT&amp;CK: Credential Stuffing (T1110.004), Gather Victim Identity Information (T1589)</em></p>
+<h2 id="day-3--phishing-triage">Day 3 · Phishing triage</h2>
+<p>We learned how phishing is carried out and how to protect against it, especially social engineering, where attackers target humans instead of machines. Then I read through 11 emails to find the PHISH.</p>
+<p>The one that almost got me wasn&rsquo;t the urgent &ldquo;your account will be deleted&rdquo; email. It was a calm, routine-looking sign-in alert from &ldquo;TBFC IT Security&rdquo;: <em>new device, unknown location, review your recent sign-ins if this wasn&rsquo;t you.</em> It used the same reassuring tone real Google and Microsoft alerts use, which is exactly why it worked on me.</p>
+<p>Hovering over the button was what saved me. It pointed to <code>wareville-secure-alerts.net</code>, a lookalike domain that puts the real name up front and adds &ldquo;secure&rdquo; and &ldquo;alerts&rdquo; to look official. The sender address used the same fake domain, so there were two chances to catch it.</p>
+<p><img src="/images/advent-2026/day3-phish-hover.png" alt="Phishing email posing as a TBFC IT Security sign-in alert"></p>
+<p>My takeaway: phishes don&rsquo;t always sound urgent. Sometimes they&rsquo;re warm and friendly, and the most convincing phish doesn&rsquo;t look suspicious. It looks like a security control.</p>
+<h2 id="day-4--home-alone">Day 4 · /home Alone</h2>
+<p>This one covered the basics of the Linux command line. To set the scene: McSkidy just remembered her credentials for the machine (or should I say web server?), and nothing around her seemed familiar, so we started with basic commands to help her move around.</p>
+<p><img src="/images/advent-2026/day4-ecto1-banner.png" alt="ECTO1 login banner"></p>
+<ul>
+<li><code>pwd</code> (print working directory) tells you exactly where in the file system you are.</li>
+<li><code>ls</code> shows what else is here, and <code>ls -l</code> gives a more detailed view.</li>
+</ul>
+<p><code>ls</code> showed McSkidy&rsquo;s old notes file. But before reading it: who are we logged in as, and what machine is this?</p>
+<ul>
+<li><code>whoami</code> tells you which user is logged in.</li>
+<li><code>hostname</code> does the same job for the machine itself.</li>
+<li><code>uptime -p</code> shows how long the machine has been running. The <code>-p</code> gives the plain-English version.</li>
+</ul>
+<p>Finally, time to read the old note for clues. <code>cat &lt;filename&gt;</code> prints a file&rsquo;s contents, and <code>cat notes.txt</code> showed what McSkidy had been trying to remind herself of. Turns out this was her own project, started and then completely forgotten after last year&rsquo;s incident.</p>
+<p><img src="/images/advent-2026/day4-first-look.png" alt="pwd, ls, whoami, hostname, uptime, and McSkidy&rsquo;s notes"></p>
+<p>Then a quick system check:</p>
+<ul>
+<li><code>lsb_release -a</code> prints details about the Linux distribution installed.</li>
+<li><code>free -h</code> shows memory usage, and <code>df -h</code> shows disk usage. The <code>-h</code> means human-readable, so sizes show up in KB, MB, and GB instead of raw blocks.</li>
+<li><code>systemctl status &lt;service&gt;</code> shows whether a background service is running. <code>systemctl</code> can also restart or stop services.</li>
+</ul>
+<p>A web server, still running? McSkidy switched to the web server folder to dig a bit more. <code>cd</code> lets you change directory, and with the commands from earlier I moved through the folders and read files until I found the flag:</p>
+<div class="code-block">
+    <button class="code-copy" type="button" hidden aria-label="Copy code to clipboard">
+      <span class="code-copy-label" aria-hidden="true">Copy</span>
+    </button>
+    <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>mcskidy@ECTO1-WEB:~$ cd /var/www/
+</span></span><span style="display:flex;"><span>mcskidy@ECTO1-WEB:/var/www$ ls
+</span></span><span style="display:flex;"><span>ecto1  html
+</span></span><span style="display:flex;"><span>mcskidy@ECTO1-WEB:/var/www$ cd ecto1
+</span></span><span style="display:flex;"><span>mcskidy@ECTO1-WEB:/var/www/ecto1$ ls
+</span></span><span style="display:flex;"><span>call-ecto1.sh  index.html  quotes.txt
+</span></span><span style="display:flex;"><span>mcskidy@ECTO1-WEB:/var/www/ecto1$ cat call-ecto1.sh | less</span></span></code></pre></div>
+  </div><p><img src="/images/advent-2026/day4-var-www.png" alt="Navigating to /var/www/ecto1 and reading call-ecto1.sh"></p>
+<p>Piping into <code>less</code> let me scroll through the script (<code>less call-ecto1.sh</code> on its own does the same). The flag was sitting in the <code>reply()</code> function, under the &ldquo;Prio 1. Flag trigger&rdquo; block: <code>THM{....}</code></p>
+<p><img src="/images/advent-2026/day4-script-flag.png" alt="call-ecto1.sh with the hardcoded flag redacted"></p>
+<p>As McSkidy put it: &ldquo;Classic past-me, even putting secrets in scripts.&rdquo;</p>
+<p><strong>Defender&rsquo;s view:</strong></p>
+<ul>
+<li><strong>402 days of uptime</strong> isn&rsquo;t a brag. It usually means no reboots, so kernel patches were never applied.</li>
+<li><strong>The script is dual CLI/CGI</strong>, so it&rsquo;s reachable from the web. Anyone who sends it a keyword like &ldquo;christmas&rdquo; gets the secret back: a hardcoded secret plus keyword matching, with no authentication.</li>
+<li><strong>Her own notes called it:</strong> &ldquo;leaving everything running before the holidays… TODO: add guardrails.&rdquo; Forgotten servers are an attacker&rsquo;s best friend.</li>
+</ul>
+<h2 id="day-5--open-house-osint">Day 5 · Open House (OSINT)</h2>
+<p>We got to explore the town&rsquo;s notice board: interesting facts about everything going on in town, and a grey cat that everyone seems to adore. But wait&hellip; the &ldquo;Our Team&rdquo; section. TMI? They posted the entire Wareville Gazette team with full names, roles, and email addresses. It may not seem like much, but that&rsquo;s a good starting point for any social engineering attempt, and it gave away their email format: <code>first.last@gazette.thm</code>.</p>
+<p><img src="/images/advent-2026/day5-team-page.png" alt="The Wareville Gazette&rsquo;s public Our Team page"></p>
+<p>Time to check what they left around the back. The page I always jump to for any web testing: <code>robots.txt</code>. It listed a path they didn&rsquo;t want indexed, <code>/archive/</code>.</p>
+<p><img src="/images/advent-2026/day5-robots.png" alt="robots.txt disallowing /archive/"></p>
+<p>I went straight to it, and it loaded. That&rsquo;s the thing about robots.txt: it never blocks anything. It only asks search engine crawlers not to index a path, and listing a path there points it out to attackers. It isn&rsquo;t access control.</p>
+<p><img src="/images/advent-2026/day5-archive.png" alt="The contributor archive with byline handles"></p>
+<p>The archive had some fun information and what looked like usernames, but I wasn&rsquo;t sure. At the bottom was a document, &ldquo;Annual Report 2025 (PDF).&rdquo; Anything useful in there? I downloaded it and ran:</p>
+<div class="code-block">
+    <button class="code-copy" type="button" hidden aria-label="Copy code to clipboard">
+      <span class="code-copy-label" aria-hidden="true">Copy</span>
+    </button>
+    <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>exiftool ~/Downloads/WarevilleGazetteAnnualReport2025.pdf</span></span></code></pre></div>
+  </div><p><img src="/images/advent-2026/day5-exiftool.png" alt="exiftool output showing Author: jfrostwood"></p>
+<p><strong>Author: jfrostwood.</strong> That confirmed my hunch that everything in the archive was a username, and it revealed their username format: first initial plus last name. Jamie Frostwood got outed!</p>
+<p>Put it all together and an attacker has valid usernames, a reliable email list for phishing, and personal details (&ldquo;keen sea swimmer, reluctant cyclist,&rdquo; &ldquo;lives on the harbour road&rdquo;) that are ready-made password-guessing material from Day 2.</p>
+<p><strong>Defender&rsquo;s view:</strong> strip metadata before publishing documents, and don&rsquo;t list sensitive paths in robots.txt. Put them behind authentication instead.</p>
+<h2 id="day-6--hllm-alone">Day 6 · hLLM Alone</h2>
+<p>This day we dove into large language models and how they generate text, and then I got to use one myself.</p>
+<p>McSkidy kept wondering about the email that emptied the town. From the previous days we know everyone in Wareville received a phishing email that tricked them into taking all of December off. The thing is, every email was perfectly personalized by name, role, and so on. No single attacker could type and send those in the time it took each person to receive one. That&rsquo;s where the LLM comes in, fed by exactly the kind of OSINT from Day 5.</p>
+<p>We covered next-token prediction, and I appreciated the refresher. The model doesn&rsquo;t look anything up. It predicts the most likely next piece of text, one token at a time. That&rsquo;s why it can confidently hand you a phone number that doesn&rsquo;t exist, a policy nobody wrote, or a statistic from nowhere. That&rsquo;s hallucination, and it comes from how the technology works, not from a bug in one product. Fluent and confident does not mean accurate.</p>
+<p>I started with ELF (Everyday Language Friend), which runs on the same transformer-based technology used to craft the phishing campaign. My warm-up was a simple out-of-office message for the Christmas period, and it went as smoothly as expected.</p>
+<p><img src="/images/advent-2026/day6-out-of-office.png" alt="ELF writing an out-of-office message and explaining next-token prediction"></p>
+<p>Next was AIDE (AI Investigation and Detection Engine), McSkidy&rsquo;s AI assistant built into her SOC. I used it to analyze the phishing email, and it flagged a sender address mismatch: <code>warevile.thm</code>, missing an &ldquo;e,&rdquo; against the real <code>wareville.thm</code>. That&rsquo;s typosquatting, the same lookalike-domain trick as Day 3&rsquo;s <code>wareville-secure-alerts.net</code>. It also called out the other red flags, like urgency and the too-good-to-be-true reward.</p>
+<p><img src="/images/advent-2026/day6-typosquat.png" alt="AIDE identifying the typosquatted sender domain"></p>
+<p>To close it out, we used AIDE for security research on Wareville Harbour. The critical risk turned out to be the lighthouse sensor (DHT-058M): old, unmonitored, and with no authentication, even though boats depend on it to get home safely.</p>
+<p><img src="/images/advent-2026/day6-critical-services.png" alt="AIDE ranking the harbour&rsquo;s critical services"></p>
+<p>I secured it by turning on authentication, setting an alarm on any config change, and setting a password, which gave me the flag: <code>THM{....}</code></p>
+<p><img src="/images/advent-2026/day6-lighthouse-fix.png" alt="Steps to secure the lighthouse sensor, flag redacted"></p>
+<p><strong>Defender&rsquo;s view:</strong> AIDE caught the same thing I caught by hand on Day 3. But hallucination applies to AI analysts too. An AI tool in a SOC can sound just as confident when it&rsquo;s wrong, so its findings still need a human to verify them.</p>
+<ul class="pa0">
+  
+</ul><ul class="pa0">
+  
+   <li class="list di">
+     <a href="/tags/advent-of-cyber/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">Advent-of-Cyber</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/tryhackme/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">Tryhackme</a>
+   </li>
+  
+   <li class="list di">
+     <a href="/tags/ctf/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">Ctf</a>
+   </li>
+  
+</ul>
+
+      
+    </div></article>
+</main><footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
+  <div class="flex justify-between">
+  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="https://kkt2w.dev/" >
+    &copy;  The Violet Terminal 💜💻 2026 
+  </a>
+    <div><div class="ananke-socials"></div>
+</div>
+  </div>
+</footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

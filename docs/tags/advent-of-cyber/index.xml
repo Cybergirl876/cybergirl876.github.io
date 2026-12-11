@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Advent-of-Cyber on The Violet Terminal 💜💻</title>
+		<link>https://kkt2w.dev/tags/advent-of-cyber/</link>
+		<description>Recent content in Advent-of-Cyber on The Violet Terminal 💜💻</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://kkt2w.dev/tags/advent-of-cyber/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Advent of Cyber 2026, Week 1 (Days 1–6)</title>
+				<link>https://kkt2w.dev/posts/advent-of-cyber-2026-week-1/</link>
+				<pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://kkt2w.dev/posts/advent-of-cyber-2026-week-1/</guid>
+				<description>&lt;p&gt;Week 1 of TryHackMe&amp;rsquo;s Advent of Cyber is done, and looking back, most of it was one attack told in four parts. Someone harvests names, roles, and email formats from public pages (Day 5). An LLM turns that into a personalized phish for everyone in town at once (Day 6). The phish is convincing enough to get clicked (Day 3). And once a password leaks, reuse turns one breach into many (Day 2). Almost none of it targets machines. It targets people.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>
