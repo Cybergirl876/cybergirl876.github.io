@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <title>Done. Officially. | The Violet Terminal 💜💻</title>
+    <meta name="viewport" content="width=device-width,minimum-scale=1">
+    <meta name="description" content="I graduated. Here&#39;s what the capstone, the certs, and the coursework changed about how I see security.">
+    <meta name="generator" content="Hugo 0.172.3">
+    
+    
+    
+      <meta name="robots" content="index, follow">
+    
+    
+
+    <link rel="stylesheet" href="/ananke/css/main.02a37ad6c4e155c542d276915a0e3f83f5c7c5fec443350f6e60753f1679b7a7.css" integrity="sha256-AqN61sThVcVC0naRWg4/g/XHxf7EQzUPbmB1PxZ5t6c=" crossorigin="anonymous"><link rel="stylesheet" href="/css/violet-terminal.css"><link rel="stylesheet" href="/css/violet-home.css"><link rel="stylesheet" href="/css/certs.css">
+    <script>
+  (function () {
+    "use strict";
+
+    
+    
+    function revealButtons() {
+      var buttons = document.querySelectorAll(".code-block .code-copy[hidden]");
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].hidden = false;
+      }
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", revealButtons);
+    } else {
+      revealButtons();
+    }
+
+    function flash(button) {
+      var label = button.querySelector(".code-copy-label");
+      var previous = label ? label.textContent : null;
+      button.classList.add("is-copied");
+      if (label) label.textContent = "Copied";
+      window.setTimeout(function () {
+        button.classList.remove("is-copied");
+        if (label && previous !== null) label.textContent = previous;
+      }, 2000);
+    }
+
+    function legacyCopy(text) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "absolute";
+      area.style.left = "-9999px";
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(area);
+      return ok;
+    }
+
+    function copyFrom(button) {
+      var container = button.closest(".code-block");
+      if (!container) return;
+      var pre = container.querySelector("pre");
+      if (!pre) return;
+      var source = pre.querySelector("code") || pre;
+      var text = source.innerText;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { flash(button); },
+          function () { if (legacyCopy(text)) flash(button); }
+        );
+      } else if (legacyCopy(text)) {
+        flash(button);
+      }
+    }
+
+    document.addEventListener("click", function (event) {
+      var button = event.target.closest(".code-copy");
+      if (button) copyFrom(button);
+    });
+  })();
+</script>
+
+    
+      
+
+    
+
+    
+
+    
+      <link rel="canonical" href="https://kkt2w.dev/posts/graduation/">
+    
+
+    
+    
+    <meta property="og:url" content="https://kkt2w.dev/posts/graduation/">
+	<meta property="og:site_name" content="The Violet Terminal 💜💻">
+	<meta property="og:title" content="Done. Officially.">
+	<meta property="og:description" content="I graduated. Here&#39;s what the capstone, the certs, and the coursework changed about how I see security.">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2026-12-02T00:00:00+00:00">
+		<meta property="article:modified_time" content="2026-12-02T00:00:00+00:00">
+		<meta property="article:tag" content="Milestone">
+
+	<meta itemprop="name" content="Done. Officially.">
+	<meta itemprop="description" content="I graduated. Here&#39;s what the capstone, the certs, and the coursework changed about how I see security.">
+	<meta itemprop="datePublished" content="2026-12-02T00:00:00+00:00">
+	<meta itemprop="dateModified" content="2026-12-02T00:00:00+00:00">
+	<meta itemprop="wordCount" content="790">
+	<meta itemprop="keywords" content="Milestone">
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Done. Officially.">
+	<meta name="twitter:description" content="I graduated. Here&#39;s what the capstone, the certs, and the coursework changed about how I see security.">
+
+      
+      
+    
+	
+  </head><body class="ma0 avenir bg-near-white production is-page is-page page-graduation">
+   
+  
+
+
+  <header>
+    <div class="bg-black">
+      <nav class="pv3 ph3 ph4-ns" role="navigation">
+  <div class="flex-l center items-center justify-between">
+    <a href="/" class="f3 fw2 hover-white white-90 dib no-underline">
+      
+        The Violet Terminal 💜💻
+      
+    </a>
+    <div class="flex-l items-center">
+      
+
+      
+        <ul class="pl0 mr3">
+          
+          <li class="list f5 f4-ns fw4 dib pr3">
+            <a class="hover-white white-90 no-underline" href="/certifications/" title="Certifications page">
+              Certifications
+            </a>
+          </li>
+          
+        </ul>
+      
+      <div class="ananke-socials"></div>
+
+    </div>
+  </div>
+</nav>
+
+    </div>
+  </header>
+
+
+<main class="pb7" role="main">
+  
+
+  <article class="page-graduation flex-l mw7 center ph3 flex-wrap justify-between">
+    <header class="mt4 w-100"><aside class="instapaper_ignoref b helvetica tracked ttu">
+    <a class="link dim" href="https://kkt2w.dev/posts/">Posts</a>
+  </aside><div id="sharing" class="mt3 ananke-socials"></div>
+<h1 class="f1 athelas mt3 mb1">Done. Officially.</h1>
+      
+      
+      
+      <time class="f6 mv4 dib tracked" datetime="2026-12-02T00:00:00Z">December 2, 2026</time>
+      
+
+      
+      
+    </header>
+    <div class="nested-copy-line-height lh-copy serif f4 nested-links mid-gray pr4-l w-100-l"><p>I graduated. I&rsquo;ve typed that sentence a few times now, and it still doesn&rsquo;t feel real.</p>
+<p>As of this month I hold a Master of Science in Cybersecurity and Information Assurance from WGU. The last stretch was the hardest. I was working full-time in a SOC-adjacent role and studying at night. I was also building this blog and a homelab out of two dead OptiPlexes, all at the same time. There were weeks when &ldquo;progress&rdquo; meant finishing one task before falling asleep at the keyboard. But I got to the finish line, and I&rsquo;m proud of that.</p>
+<h2 id="the-capstone-ai-and-attacks-on-water-infrastructure">The capstone: AI and attacks on water infrastructure</h2>
+<p>For my capstone, I looked at how AI could change attacks against operational technology, specifically water infrastructure. [One or two sentences on your approach: what you examined, what sources or frameworks you used.] [One or two sentences on your main finding or recommendation, e.g. what defenders should prioritize first.]</p>
+<p>The research is what pulled me into OT, and it turned out to be very different from everything I&rsquo;d done before.</p>
+<p>In IT, the usual move is to patch it, reboot it, and isolate it if you have to. In OT, those instincts can be the wrong ones. These systems treat drinking water, run power distribution, and keep manufacturing lines moving. Some of them have been running for decades. A reboot isn&rsquo;t a minor inconvenience; it can mean a physical process stops. Availability doesn&rsquo;t just share the top spot with confidentiality and integrity. It usually wins. Protocols like Modbus and DNP3 were built for reliability, not authentication. And &ldquo;air-gapped&rdquo; often turns out to be more of a hope than a fact.</p>
+<p>Adding AI to that picture is what made the project so interesting. AI lowers the skill barrier and speeds up the boring parts of an attack, like finding exposed systems and making sense of what they are. The defenders in this space are often small utilities with a handful of IT staff, if that, and they&rsquo;re facing attackers whose tools keep getting better.</p>
+<h2 id="what-the-degree-changed-security-as-a-management-problem">What the degree changed: security as a management problem</h2>
+<p>I came into the program thinking like a technician. Find the vulnerability, fix the vulnerability. I&rsquo;m leaving it thinking a lot more about who decides what gets fixed, and why.</p>
+<p>The coursework that stuck with me most was on the governance side: [list 2–4 courses or topics, e.g. risk management, security policy and compliance, incident response planning, legal and ethical issues]. A few ideas from it changed how I see the work:</p>
+<ul>
+<li><strong>Risk is a business decision, not a technical one.</strong> My job as a security person is to describe a risk clearly enough that someone with a budget can make a real choice about it. &ldquo;This server is vulnerable&rdquo; isn&rsquo;t that. &ldquo;If this goes down, the plant can&rsquo;t dose chlorine&rdquo; is.</li>
+<li><strong>Frameworks are a shared language.</strong> I used to see frameworks like the NIST Cybersecurity Framework as paperwork. Now I see them as a way for a small utility, a regulator, and a vendor to talk about the same problem without talking past each other.</li>
+<li><strong>Policy lags technology, and AI is widening the gap.</strong> A lot of the guidance written for critical infrastructure assumes a human attacker working at human speed. My capstone made me think hard about what happens when that assumption breaks. [Optional: one sentence on a specific policy gap or recommendation from your capstone.]</li>
+<li><strong>Resourcing is a security control.</strong> The best technical fix doesn&rsquo;t matter if nobody is staffed to maintain it. In OT especially, the real constraint is usually people and money, not knowledge.</li>
+</ul>
+<p>This is also why I don&rsquo;t think the policy side and the offensive side are separate paths. A good pentest report is a management document. It has to convince someone to spend time and money, and that means speaking the language I spent this degree learning.</p>
+<h2 id="the-certs-along-the-way">The certs along the way</h2>
+<p>Alongside the degree I earned CompTIA Security+, CySA+, and PenTest+ (PT0-003), the CompTIA stackable certifications that come with holding them together (CSAP, CNSP, CNVP), GIAC GFACT, and several Google Cloud skill badges. Each one filled in a different piece: Security+ was the foundation, CySA+ matched the analyst work I do day to day, and PenTest+ is where the offensive side started to click.</p>
+<p>I&rsquo;ve put them all, with badges, on the new <a href="/certifications/">Certifications</a> page.</p>
+<h2 id="whats-next">What&rsquo;s next</h2>
+<p>With school done, the blog picks up speed. I&rsquo;m aiming for about three posts a month: the Attack, Detect, Document lab series, VDP recon write-ups, web pentesting practice on PortSwigger and PentesterLabs, and more homelab build logs. I&rsquo;m also studying for TCM Security&rsquo;s PWPA. And I&rsquo;m job hunting, which gets its own post.</p>
+<p>Thanks to everyone who cheered me on. On to the next thing.</p>
+<p>— Missy</p>
+<ul class="pa0">
+  
+</ul><ul class="pa0">
+  
+   <li class="list di">
+     <a href="/tags/milestone/" class="link f5 grow br-pill ba ph3 pv2 mb2 dib black sans-serif no-underline">Milestone</a>
+   </li>
+  
+</ul>
+
+      
+    </div></article>
+</main><footer class="bg-black bottom-0 w-100 pa3" role="contentinfo">
+  <div class="flex justify-between">
+  <a class="f4 fw4 hover-white white-70 dn dib-ns pv2 ph3 no-underline" href="https://kkt2w.dev/" >
+    &copy;  The Violet Terminal 💜💻 2026 
+  </a>
+    <div><div class="ananke-socials"></div>
+</div>
+  </div>
+</footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

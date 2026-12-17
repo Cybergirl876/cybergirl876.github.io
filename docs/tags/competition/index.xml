@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Competition on The Violet Terminal 💜💻</title>
+		<link>https://kkt2w.dev/tags/competition/</link>
+		<description>Recent content in Competition on The Violet Terminal 💜💻</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://kkt2w.dev/tags/competition/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Fall CTF season: Huntress, SentinelOne, and Operation Cymbal: Cold Room</title>
+				<link>https://kkt2w.dev/posts/huntress-ctf-2026/</link>
+				<pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://kkt2w.dev/posts/huntress-ctf-2026/</guid>
+				<description>&lt;p&gt;This fall turned into CTF season. I played three very different events: Huntress CTF with a team of first-timers, a SentinelOne CTF, and Operation Cymbal: Cold Room, a Google SecOps investigation run with Hack The Box. Between them I touched malware triage, scripting, threat hunting, and SIEM investigation, which is a pretty good map of where I am right now.&lt;/p&gt;&#xA;&lt;h2 id=&#34;huntress-ctf-an-ai-arena-and-a-team-of-first-timers&#34;&gt;Huntress CTF: an AI arena and a team of first-timers&lt;/h2&gt;&#xA;&lt;p&gt;October was Huntress CTF month. I&amp;rsquo;ve played a lot of CTFs, but this one was different in two ways.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

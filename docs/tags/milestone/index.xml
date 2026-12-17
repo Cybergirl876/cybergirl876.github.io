@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Milestone on The Violet Terminal 💜💻</title>
+		<link>https://kkt2w.dev/tags/milestone/</link>
+		<description>Recent content in Milestone on The Violet Terminal 💜💻</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<lastBuildDate>Wed, 02 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://kkt2w.dev/tags/milestone/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Done. Officially.</title>
+				<link>https://kkt2w.dev/posts/graduation/</link>
+				<pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://kkt2w.dev/posts/graduation/</guid>
+				<description>&lt;p&gt;I graduated. I&amp;rsquo;ve typed that sentence a few times now, and it still doesn&amp;rsquo;t feel real.&lt;/p&gt;&#xA;&lt;p&gt;As of this month I hold a Master of Science in Cybersecurity and Information Assurance from WGU. The last stretch was the hardest. I was working full-time in a SOC-adjacent role and studying at night. I was also building this blog and a homelab out of two dead OptiPlexes, all at the same time. There were weeks when &amp;ldquo;progress&amp;rdquo; meant finishing one task before falling asleep at the keyboard. But I got to the finish line, and I&amp;rsquo;m proud of that.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

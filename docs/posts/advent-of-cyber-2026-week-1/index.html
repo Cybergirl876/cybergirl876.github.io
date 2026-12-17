@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     
-    <title>Advent of Cyber 2026, Week 1 (Days 1–6) | The Violet Terminal 💜💻</title>
+    <title>Advent of Cyber 2026, Week 1 (Days 1–7) | The Violet Terminal 💜💻</title>
     <meta name="viewport" content="width=device-width,minimum-scale=1">
     <meta name="description" content="Week 1 of TryHackMe&rsquo;s Advent of Cyber is done, and looking back, most of it was one attack told in four parts. Someone harvests names, roles, and email formats from public pages (Day 5). An LLM turns that into a personalized phish for everyone in town at once (Day 6). The phish is convincing enough to get clicked (Day 3). And once a password leaks, reuse turns one breach into many (Day 2). Almost none of it targets machines. It targets people.">
     <meta name="generator" content="Hugo 0.172.3">
@@ -103,7 +103,7 @@
     
     <meta property="og:url" content="https://kkt2w.dev/posts/advent-of-cyber-2026-week-1/">
 	<meta property="og:site_name" content="The Violet Terminal 💜💻">
-	<meta property="og:title" content="Advent of Cyber 2026, Week 1 (Days 1–6)">
+	<meta property="og:title" content="Advent of Cyber 2026, Week 1 (Days 1–7)">
 	<meta property="og:description" content="Week 1 of TryHackMe’s Advent of Cyber is done, and looking back, most of it was one attack told in four parts. Someone harvests names, roles, and email formats from public pages (Day 5). An LLM turns that into a personalized phish for everyone in town at once (Day 6). The phish is convincing enough to get clicked (Day 3). And once a password leaks, reuse turns one breach into many (Day 2). Almost none of it targets machines. It targets people.">
 	<meta property="og:locale" content="en_us">
 	<meta property="og:type" content="article">
@@ -114,14 +114,14 @@
 		<meta property="article:tag" content="Tryhackme">
 		<meta property="article:tag" content="Ctf">
 
-	<meta itemprop="name" content="Advent of Cyber 2026, Week 1 (Days 1–6)">
+	<meta itemprop="name" content="Advent of Cyber 2026, Week 1 (Days 1–7)">
 	<meta itemprop="description" content="Week 1 of TryHackMe’s Advent of Cyber is done, and looking back, most of it was one attack told in four parts. Someone harvests names, roles, and email formats from public pages (Day 5). An LLM turns that into a personalized phish for everyone in town at once (Day 6). The phish is convincing enough to get clicked (Day 3). And once a password leaks, reuse turns one breach into many (Day 2). Almost none of it targets machines. It targets people.">
 	<meta itemprop="datePublished" content="2026-12-09T00:00:00+00:00">
 	<meta itemprop="dateModified" content="2026-12-09T00:00:00+00:00">
-	<meta itemprop="wordCount" content="1675">
+	<meta itemprop="wordCount" content="2049">
 	<meta itemprop="keywords" content="Advent-of-Cyber,Tryhackme,Ctf">
 	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="Advent of Cyber 2026, Week 1 (Days 1–6)">
+	<meta name="twitter:title" content="Advent of Cyber 2026, Week 1 (Days 1–7)">
 	<meta name="twitter:description" content="Week 1 of TryHackMe’s Advent of Cyber is done, and looking back, most of it was one attack told in four parts. Someone harvests names, roles, and email formats from public pages (Day 5). An LLM turns that into a personalized phish for everyone in town at once (Day 6). The phish is convincing enough to get clicked (Day 3). And once a password leaks, reuse turns one breach into many (Day 2). Almost none of it targets machines. It targets people.">
 
       
@@ -173,7 +173,7 @@
     <header class="mt4 w-100"><aside class="instapaper_ignoref b helvetica tracked ttu">
     <a class="link dim" href="https://kkt2w.dev/posts/">Posts</a>
   </aside><div id="sharing" class="mt3 ananke-socials"></div>
-<h1 class="f1 athelas mt3 mb1">Advent of Cyber 2026, Week 1 (Days 1–6)</h1>
+<h1 class="f1 athelas mt3 mb1">Advent of Cyber 2026, Week 1 (Days 1–7)</h1>
       
       
       
@@ -288,6 +288,20 @@
 <p>I secured it by turning on authentication, setting an alarm on any config change, and setting a password, which gave me the flag: <code>THM{....}</code></p>
 <p><img src="/images/advent-2026/day6-lighthouse-fix.png" alt="Steps to secure the lighthouse sensor, flag redacted"></p>
 <p><strong>Defender&rsquo;s view:</strong> AIDE caught the same thing I caught by hand on Day 3. But hallucination applies to AI analysts too. An AI tool in a SOC can sound just as confident when it&rsquo;s wrong, so its findings still need a human to verify them.</p>
+<h2 id="day-7--home-page-alone">Day 7 · Home (Page) Alone</h2>
+<p>We looked at the email that tricked everyone, but more importantly at the link inside it and how everyone fell for it. The email that emptied Wareville served a dual purpose: leave the town undefended with McSkidy home alone, and lure everyone into clicking <code>https://tbfc-holiday-2026.thm/confirm</code>. It&rsquo;s the same link from the &ldquo;fully paid December off&rdquo; email that AIDE flagged on Day 6.</p>
+<p>We dove into how that page works, covering HTML, CSS, JavaScript, and DNS, and went through it three ways: the site, the code, and the request.</p>
+<p><strong>The site.</strong> The form asks for simple details at first, like name and department. Then it gets more intrusive: which systems and applications do you use daily? Then your current system password. Then what security tools your team uses.</p>
+<p><img src="/images/advent-2026/day7-gift-portal.png" alt="The TBFC Holiday Gift Portal phishing form"></p>
+<p>That escalation is the point. Easing people in with harmless questions first is a classic social engineering technique, and the last two questions aren&rsquo;t just credential theft, they&rsquo;re reconnaissance. Knowing a team&rsquo;s systems and defenses tells an attacker what to target and what to avoid. Users should have stopped at the password field: no HR system asks for your password.</p>
+<p>Also notice the padlock and <code>https://</code> in the address bar. HTTPS only means the connection is encrypted. Here, it encrypted Sarah&rsquo;s password all the way to the attacker. A padlock doesn&rsquo;t mean a site is legitimate.</p>
+<p><strong>The code.</strong> Because McSkidy captured the site before the GET Bandits shut it down, we could review its source. The form sends everything by POST to <code>/submit</code>, and the password field is a plain <code>type=&quot;password&quot;</code> input.</p>
+<p><img src="/images/advent-2026/day7-form-code.png" alt="The phishing page’s HTML, with the POST form and password field"></p>
+<p><strong>The request.</strong> DNS resolved <code>tbfc-holiday-2026.thm</code> to <code>10.10.87.42</code>. The request headers show what the victim&rsquo;s browser sends, like <code>GET /confirm</code>, the Host, and the User-Agent (<code>Mozilla/5.0</code>). The response came back <code>200 OK</code> and set a session cookie.</p>
+<p><img src="/images/advent-2026/day7-dns-request.png" alt="DNS lookup, HTTP request, and HTTP response for the phishing page"></p>
+<p>I entered a random string as the password to see what would happen when I submitted. Just like that, everything in the form went straight to the attacker&rsquo;s server in one POST request.</p>
+<p><img src="/images/advent-2026/day7-post-submit.png" alt="The outgoing POST to /submit carrying the form data"></p>
+<p><strong>Defender&rsquo;s view:</strong> The domain <code>tbfc-holiday-2026.thm</code> and the IP <code>10.10.87.42</code> become indicators of compromise to block. Then check proxy and DNS logs for who visited the domain, and especially who sent a POST to <code>/submit</code>. Those users need their passwords reset.</p>
 <ul class="pa0">
   
 </ul><ul class="pa0">

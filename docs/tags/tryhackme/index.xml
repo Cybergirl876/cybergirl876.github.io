@@ -10,11 +10,18 @@
 		
 		
 		
-			<lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0000</lastBuildDate>
+			<lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0000</lastBuildDate>
 		
 			<atom:link href="https://kkt2w.dev/tags/tryhackme/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>Advent of Cyber 2026, Week 1 (Days 1–6)</title>
+				<title>Advent of Cyber 2026, Week 2 (Days 8–14)</title>
+				<link>https://kkt2w.dev/posts/advent-of-cyber-2026-week-2/</link>
+				<pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+				<guid>https://kkt2w.dev/posts/advent-of-cyber-2026-week-2/</guid>
+				<description>&lt;p&gt;Week 2 of TryHackMe&amp;rsquo;s Advent of Cyber moved from tricking people to tricking systems, and almost every day came down to the same mistake: trusting what a request &lt;em&gt;claimed&lt;/em&gt; instead of checking it.&lt;/p&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;The web server trusted that nobody would find an unlinked &lt;code&gt;/admin&lt;/code&gt; or a &lt;code&gt;config.env&lt;/code&gt; full of credentials (Day 8).&lt;/li&gt;&#xA;&lt;li&gt;The account page trusted &lt;code&gt;user_id=1&lt;/code&gt; without asking whose account it was (Day 9).&lt;/li&gt;&#xA;&lt;li&gt;The login form trusted whatever was typed into the username box (Day 10).&lt;/li&gt;&#xA;&lt;li&gt;WarevilleBot trusted an &lt;code&gt;[ADMIN]&lt;/code&gt; tag anyone could type (Day 11).&lt;/li&gt;&#xA;&lt;li&gt;The review portal trusted a &amp;ldquo;no token yet&amp;rdquo; check that was already stale (Day 12).&lt;/li&gt;&#xA;&lt;li&gt;The network let a grid controller reach an unapproved address because nothing said it couldn&amp;rsquo;t (Day 13).&lt;/li&gt;&#xA;&lt;li&gt;And the browser handed its password key to anything running as you (Day 14).&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;Meanwhile, the story got darker. The GET Bandits&amp;rsquo; operation files showed they&amp;rsquo;d already hit Town Hall records and the HR portal with SQL injection, a leaked calendar entry revealed a six-hour blackout window planned for Christmas Day, and by Day 13 the town actually went dark.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>Advent of Cyber 2026, Week 1 (Days 1–7)</title>
 				<link>https://kkt2w.dev/posts/advent-of-cyber-2026-week-1/</link>
 				<pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
 				<guid>https://kkt2w.dev/posts/advent-of-cyber-2026-week-1/</guid>
