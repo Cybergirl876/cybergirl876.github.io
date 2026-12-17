@@ -7,7 +7,7 @@
     <title>Advent of Cyber 2026, Week 1 (Days 1–6) | The Violet Terminal 💜💻</title>
     <meta name="viewport" content="width=device-width,minimum-scale=1">
     <meta name="description" content="Week 1 of TryHackMe&rsquo;s Advent of Cyber is done, and looking back, most of it was one attack told in four parts. Someone harvests names, roles, and email formats from public pages (Day 5). An LLM turns that into a personalized phish for everyone in town at once (Day 6). The phish is convincing enough to get clicked (Day 3). And once a password leaks, reuse turns one breach into many (Day 2). Almost none of it targets machines. It targets people.">
-    <meta name="generator" content="Hugo 0.167.0">
+    <meta name="generator" content="Hugo 0.172.3">
     
     
     
@@ -229,7 +229,7 @@
 <li><code>uptime -p</code> shows how long the machine has been running. The <code>-p</code> gives the plain-English version.</li>
 </ul>
 <p>Finally, time to read the old note for clues. <code>cat &lt;filename&gt;</code> prints a file&rsquo;s contents, and <code>cat notes.txt</code> showed what McSkidy had been trying to remind herself of. Turns out this was her own project, started and then completely forgotten after last year&rsquo;s incident.</p>
-<p><img src="/images/advent-2026/day4-first-look.png" alt="pwd, ls, whoami, hostname, uptime, and McSkidy&rsquo;s notes"></p>
+<p><img src="/images/advent-2026/day4-first-look.png" alt="pwd, ls, whoami, hostname, uptime, and McSkidy’s notes"></p>
 <p>Then a quick system check:</p>
 <ul>
 <li><code>lsb_release -a</code> prints details about the Linux distribution installed.</li>
@@ -260,7 +260,7 @@
 </ul>
 <h2 id="day-5--open-house-osint">Day 5 · Open House (OSINT)</h2>
 <p>We got to explore the town&rsquo;s notice board: interesting facts about everything going on in town, and a grey cat that everyone seems to adore. But wait&hellip; the &ldquo;Our Team&rdquo; section. TMI? They posted the entire Wareville Gazette team with full names, roles, and email addresses. It may not seem like much, but that&rsquo;s a good starting point for any social engineering attempt, and it gave away their email format: <code>first.last@gazette.thm</code>.</p>
-<p><img src="/images/advent-2026/day5-team-page.png" alt="The Wareville Gazette&rsquo;s public Our Team page"></p>
+<p><img src="/images/advent-2026/day5-team-page.png" alt="The Wareville Gazette’s public Our Team page"></p>
 <p>Time to check what they left around the back. The page I always jump to for any web testing: <code>robots.txt</code>. It listed a path they didn&rsquo;t want indexed, <code>/archive/</code>.</p>
 <p><img src="/images/advent-2026/day5-robots.png" alt="robots.txt disallowing /archive/"></p>
 <p>I went straight to it, and it loaded. That&rsquo;s the thing about robots.txt: it never blocks anything. It only asks search engine crawlers not to index a path, and listing a path there points it out to attackers. It isn&rsquo;t access control.</p>
@@ -284,7 +284,7 @@
 <p>Next was AIDE (AI Investigation and Detection Engine), McSkidy&rsquo;s AI assistant built into her SOC. I used it to analyze the phishing email, and it flagged a sender address mismatch: <code>warevile.thm</code>, missing an &ldquo;e,&rdquo; against the real <code>wareville.thm</code>. That&rsquo;s typosquatting, the same lookalike-domain trick as Day 3&rsquo;s <code>wareville-secure-alerts.net</code>. It also called out the other red flags, like urgency and the too-good-to-be-true reward.</p>
 <p><img src="/images/advent-2026/day6-typosquat.png" alt="AIDE identifying the typosquatted sender domain"></p>
 <p>To close it out, we used AIDE for security research on Wareville Harbour. The critical risk turned out to be the lighthouse sensor (DHT-058M): old, unmonitored, and with no authentication, even though boats depend on it to get home safely.</p>
-<p><img src="/images/advent-2026/day6-critical-services.png" alt="AIDE ranking the harbour&rsquo;s critical services"></p>
+<p><img src="/images/advent-2026/day6-critical-services.png" alt="AIDE ranking the harbour’s critical services"></p>
 <p>I secured it by turning on authentication, setting an alarm on any config change, and setting a password, which gave me the flag: <code>THM{....}</code></p>
 <p><img src="/images/advent-2026/day6-lighthouse-fix.png" alt="Steps to secure the lighthouse sensor, flag redacted"></p>
 <p><strong>Defender&rsquo;s view:</strong> AIDE caught the same thing I caught by hand on Day 3. But hallucination applies to AI analysts too. An AI tool in a SOC can sound just as confident when it&rsquo;s wrong, so its findings still need a human to verify them.</p>

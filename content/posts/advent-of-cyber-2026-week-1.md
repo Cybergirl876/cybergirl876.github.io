@@ -1,5 +1,5 @@
 +++
-title = "Advent of Cyber 2026, Week 1 (Days 1–6)"
+title = "Advent of Cyber 2026, Week 1 (Days 1–7)"
 date = 2026-12-09
 draft = false
 tags = ["advent-of-cyber", "tryhackme", "ctf"]
@@ -160,3 +160,31 @@ I secured it by turning on authentication, setting an alarm on any config change
 ![Steps to secure the lighthouse sensor, flag redacted](/images/advent-2026/day6-lighthouse-fix.png)
 
 **Defender's view:** AIDE caught the same thing I caught by hand on Day 3. But hallucination applies to AI analysts too. An AI tool in a SOC can sound just as confident when it's wrong, so its findings still need a human to verify them.
+
+## Day 7 · Home (Page) Alone
+
+We looked at the email that tricked everyone, but more importantly at the link inside it and how everyone fell for it. The email that emptied Wareville served a dual purpose: leave the town undefended with McSkidy home alone, and lure everyone into clicking `https://tbfc-holiday-2026.thm/confirm`. It's the same link from the "fully paid December off" email that AIDE flagged on Day 6.
+
+We dove into how that page works, covering HTML, CSS, JavaScript, and DNS, and went through it three ways: the site, the code, and the request.
+
+**The site.** The form asks for simple details at first, like name and department. Then it gets more intrusive: which systems and applications do you use daily? Then your current system password. Then what security tools your team uses.
+
+![The TBFC Holiday Gift Portal phishing form](/images/advent-2026/day7-gift-portal.png)
+
+That escalation is the point. Easing people in with harmless questions first is a classic social engineering technique, and the last two questions aren't just credential theft, they're reconnaissance. Knowing a team's systems and defenses tells an attacker what to target and what to avoid. Users should have stopped at the password field: no HR system asks for your password.
+
+Also notice the padlock and `https://` in the address bar. HTTPS only means the connection is encrypted. Here, it encrypted Sarah's password all the way to the attacker. A padlock doesn't mean a site is legitimate.
+
+**The code.** Because McSkidy captured the site before the GET Bandits shut it down, we could review its source. The form sends everything by POST to `/submit`, and the password field is a plain `type="password"` input.
+
+![The phishing page's HTML, with the POST form and password field](/images/advent-2026/day7-form-code.png)
+
+**The request.** DNS resolved `tbfc-holiday-2026.thm` to `10.10.87.42`. The request headers show what the victim's browser sends, like `GET /confirm`, the Host, and the User-Agent (`Mozilla/5.0`). The response came back `200 OK` and set a session cookie.
+
+![DNS lookup, HTTP request, and HTTP response for the phishing page](/images/advent-2026/day7-dns-request.png)
+
+I entered a random string as the password to see what would happen when I submitted. Just like that, everything in the form went straight to the attacker's server in one POST request.
+
+![The outgoing POST to /submit carrying the form data](/images/advent-2026/day7-post-submit.png)
+
+**Defender's view:** The domain `tbfc-holiday-2026.thm` and the IP `10.10.87.42` become indicators of compromise to block. Then check proxy and DNS logs for who visited the domain, and especially who sent a POST to `/submit`. Those users need their passwords reset.
